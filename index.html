@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>汉堡王外卖 - 火烤皇堡专家</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            padding-bottom: 70px;
+        }
+
+        .page {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+            padding-bottom: 80px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .nav-header {
+            background-color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0 8px;
+            color: #333;
+        }
+
+        .nav-title {
+            flex: 1;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            margin-right: 40px;
+        }
+
+        .search-bar {
+            background-color: #ffffff;
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input-wrapper {
+            background-color: #f2f2f2;
+            border-radius: 20px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input-wrapper input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-input-wrapper input::placeholder {
+            color: #bbb;
+        }
+
+        .clear-search {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #999;
+            display: none;
+        }
+
+        .categories {
+            background-color: #ffffff;
+            padding: 16px 12px;
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 50px;
+            cursor: pointer;
+        }
+
+        .category-icon {
+            width: 44px;
+            height: 44px;
+            background-color: #f8e6e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .category-name {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .merchant-card {
+            background-color: #ffffff;
+            margin: 12px 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            cursor: pointer;
+        }
+
+        .merchant-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+        }
+
+        .merchant-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 12px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .merchant-info {
+            flex: 1;
+        }
+
+        .merchant-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .merchant-desc {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .dishes-row {
+            display: flex;
+            overflow-x: auto;
+            padding: 14px 16px;
+            gap: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .dish-card {
+            min-width: 100px;
+            cursor: pointer;
+        }
+
+        .dish-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 8px;
+        }
+
+        .dish-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .dish-price {
+            font-size: 13px;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .merchant-detail-header {
+            background: linear-gradient(135deg, #ff6b6b, #cc3333);
+            padding: 40px 20px 20px;
+            color: white;
+        }
+
+        .merchant-detail-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .merchant-detail-desc {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .menu-list {
+            padding: 12px 16px;
+        }
+
+        .menu-item {
+            background-color: #ffffff;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-item-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-item-info {
+            flex: 1;
+        }
+
+        .menu-item-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .menu-item-price {
+            font-size: 16px;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        .menu-item-price::before {
+            content: "¥";
+            font-size: 12px;
+        }
+
+        .add-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantity-num {
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #2c2c2c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+
+        .cart-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-icon {
+            background-color: #ff6b6b;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .cart-total {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            background-color: #ff6b6b;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cart-merchant-group {
+            background-color: #ffffff;
+            margin: 12px 16px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .cart-merchant-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            background-color: #fafafa;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+        }
+
+        .cart-merchant-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 10px;
+            background-size: cover;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 13px;
+            color: #ff6b6b;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-item-quantity {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .cart-total-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .total-label {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .total-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6b6b;
+        }
+
+        .checkout-large-btn {
+            background-color: #ff6b6b;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            color: #999;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #ff6b6b, #cc3333);
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .profile-edit {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .menu-list-profile {
+            background-color: #ffffff;
+            margin: 12px 16px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .profile-menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-menu-icon {
+            font-size: 22px;
+        }
+
+        .delivery-container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .thank-icon {
+            font-size: 80px;
+            margin: 40px 0 20px;
+        }
+
+        .thank-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ff6b6b;
+            margin-bottom: 16px;
+        }
+
+        .thank-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .rider-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .rider-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .rider-avatar {
+            width: 60px;
+            height: 60px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .rider-detail {
+            flex: 1;
+        }
+
+        .rider-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .rider-phone {
+            font-size: 14px;
+            color: #ff6b6b;
+            cursor: pointer;
+        }
+
+        .back-home-btn {
+            background-color: #ff6b6b;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 14px;
+            border-top: 1px solid #eee;
+            max-width: 600px;
+            margin: 0 auto;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #ff6b6b;
+        }
+
+        .cart-badge {
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background-color: #ff6b6b;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .coupon-bar {
+            background-color: #fff6e6;
+            margin: 0 16px 12px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #ff8800;
+        }
+    </style>
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="homePage" class="page active">
+        <div class="search-bar">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <span>🔍</span>
+                    <input type="text" id="searchInput" placeholder="搜索商家或菜品..." autocomplete="off">
+                    <button class="clear-search" id="clearSearchBtn">✕</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories" id="categoriesContainer"></div>
+        <div class="coupon-bar" onclick="alert('演示模式，优惠券仅作展示')">
+            <span>🎁</span>
+            <span>优惠券福利 · 点击领取红包</span>
+        </div>
+        <div id="merchantsContainer"></div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" id="navHome">
+                <div>🏠</div>
+                <span>首页</span>
+            </div>
+            <div class="nav-item cart-badge" id="navCart">
+                <div>🛒</div>
+                <span>购物车</span>
+                <span class="badge" id="cartBadge">0</span>
+            </div>
+            <div class="nav-item" id="navProfile">
+                <div>👤</div>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 商家详情页 -->
+    <div id="detailPage" class="page">
+        <div class="nav-header">
+            <button class="back-btn" id="backToHome">←</button>
+            <div class="nav-title" id="detailTitle">商家详情</div>
+        </div>
+        <div id="detailContent"></div>
+        <div class="cart-bar" id="cartBar">
+            <div class="cart-info">
+                <div class="cart-icon">🛒</div>
+                <div>已选 <span id="cartCount">0</span> 件</div>
+            </div>
+            <div class="cart-total">¥<span id="cartTotal">0</span></div>
+            <button class="checkout-btn" id="goToCartFromBar">去结算</button>
+        </div>
+    </div>
+
+    <!-- 购物车页面 -->
+    <div id="cartPage" class="page">
+        <div class="nav-header">
+            <button class="back-btn" id="backFromCart">←</button>
+            <div class="nav-title">购物车</div>
+        </div>
+        <div id="cartContent"></div>
+        <div class="cart-total-bar" id="cartTotalBar">
+            <div>
+                <span class="total-label">总计金额：</span>
+                <span class="total-amount">¥<span id="cartPageTotal">0</span></span>
+            </div>
+            <button class="checkout-large-btn" id="goToCheckout">去结算</button>
+        </div>
+    </div>
+
+    <!-- 我的页面 -->
+    <div id="profilePage" class="page">
+        <div class="nav-header">
+            <button class="back-btn" id="backFromProfile">←</button>
+            <div class="nav-title">我的</div>
+        </div>
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">🍔</div>
+            <div class="profile-info">
+                <div class="profile-name" id="profileName">美食家</div>
+                <div class="profile-edit" onclick="editUsername()">点击修改用户名</div>
+            </div>
+        </div>
+        <div class="menu-list-profile">
+            <div class="profile-menu-item" onclick="alert('演示模式，可用红包：¥18.8')">
+                <div class="profile-menu-left">
+                    <span class="profile-menu-icon">🧧</span>
+                    <span>可用红包</span>
+                </div>
+                <span>¥18.8 &gt;</span>
+            </div>
+            <div class="profile-menu-item" onclick="alert('演示模式，退款记录')">
+                <div class="profile-menu-left">
+                    <span class="profile-menu-icon">💰</span>
+                    <span>退款</span>
+                </div>
+                <span>&gt;</span>
+            </div>
+            <div class="profile-menu-item" onclick="alert('演示模式，收货地址')">
+                <div class="profile-menu-left">
+                    <span class="profile-menu-icon">📍</span>
+                    <span>收货地址</span>
+                </div>
+                <span>&gt;</span>
+            </div>
+            <div class="profile-menu-item" onclick="alert('演示模式，联系客服')">
+                <div class="profile-menu-left">
+                    <span class="profile-menu-icon">📞</span>
+                    <span>联系客服</span>
+                </div>
+                <span>&gt;</span>
+            </div>
+        </div>
+        <div class="bottom-nav" style="position: relative; margin-top: 20px;">
+            <div class="nav-item" id="profileNavHome">
+                <div>🏠</div>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" id="profileNavCart">
+                <div>🛒</div>
+                <span>购物车</span>
+            </div>
+            <div class="nav-item active">
+                <div>👤</div>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结算/配送页面 -->
+    <div id="checkoutPage" class="page">
+        <div class="nav-header">
+            <button class="back-btn" id="backFromCheckout">←</button>
+            <div class="nav-title">订单配送</div>
+        </div>
+        <div class="delivery-container">
+            <div class="thank-icon">🎉</div>
+            <div class="thank-title">感谢购买！</div>
+            <div class="thank-subtitle">您的订单正在配送中</div>
+            
+            <div class="rider-card">
+                <div class="rider-info">
+                    <div class="rider-avatar">🛵</div>
+                    <div class="rider-detail">
+                        <div class="rider-name" id="riderName">王师傅</div>
+                        <div class="rider-phone" id="riderPhone" onclick="alert('拨打骑手电话：138****1234')">骑手联系电话：138****1234</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="back-home-btn" id="checkoutBackHome">返回首页</button>
+        </div>
+        <div class="bottom-nav" style="position: relative; margin-top: 20px;">
+            <div class="nav-item" id="checkoutNavHome">
+                <div>🏠</div>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" id="checkoutNavCart">
+                <div>🛒</div>
+                <span>购物车</span>
+            </div>
+            <div class="nav-item" id="checkoutNavProfile">
+                <div>👤</div>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 真实图片版商家数据 ====================
+        const merchantsData = [
+            {
+                id: 0,
+                avatar: "🍔",
+                avatarBg: "linear-gradient(135deg, #ff6b6b, #cc3333)",
+                name: "汉堡王 · 火烤皇堡专家",
+                desc: "月售999+  ·  起送¥20  ·  3.5km  ·  30分钟送达",
+                dishes: [
+                    { id: 0, img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=200&h=200&fit=crop", name: "经典皇堡", price: 32 },
+                    { id: 1, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=200&h=200&fit=crop", name: "薯条", price: 12 },
+                    { id: 2, img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=200&h=200&fit=crop", name: "可乐", price: 8 },
+                    { id: 3, img: "https://images.unsplash.com/photo-1562967914-608f82629710?w=200&h=200&fit=crop", name: "辣味鸡翅", price: 15 },
+                    { id: 4, img: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=200&h=200&fit=crop", name: "冰淇淋", price: 6 }
+                ]
+            },
+            {
+                id: 1,
+                avatar: "🍜",
+                avatarBg: "linear-gradient(135deg, #a8e063, #56ab2f)",
+                name: "兰州拉面 · 地道西北味",
+                desc: "月售688+  ·  起送¥15  ·  1.2km",
+                dishes: [
+                    { id: 0, img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=200&h=200&fit=crop", name: "牛肉拉面", price: 18 },
+                    { id: 1, img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=200&h=200&fit=crop", name: "手工水饺", price: 15 },
+                    { id: 2, img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=200&h=200&fit=crop", name: "炒刀削面", price: 16 },
+                    { id: 3, img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&h=200&fit=crop", name: "大盘鸡", price: 38 },
+                    { id: 4, img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=200&h=200&fit=crop", name: "自制酸奶", price: 8 }
+                ]
+            },
+            {
+                id: 2,
+                avatar: "🍣",
+                avatarBg: "linear-gradient(135deg, #ff9a9e, #fecfef)",
+                name: "鲜目录寿司 · 现做现送",
+                desc: "月售432+  ·  起送¥25  ·  2.8km",
+                dishes: [
+                    { id: 0, img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=200&h=200&fit=crop", name: "三文鱼寿司", price: 28 },
+                    { id: 1, img: "https://images.unsplash.com/photo-1559847844-5315695dadae?w=200&h=200&fit=crop", name: "鳗鱼饭", price: 32 },
+                    { id: 2, img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&h=200&fit=crop", name: "蔬菜沙拉", price: 16 },
+                    { id: 3, img: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=200&h=200&fit=crop", name: "味增汤", price: 8 },
+                    { id: 4, img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=200&h=200&fit=crop", name: "抹茶大福", price: 12 }
+                ]
+            },
+            {
+                id: 3,
+                avatar: "☕",
+                avatarBg: "linear-gradient(135deg, #d4af37, #8b5a2b)",
+                name: "星巴克 · 咖啡专家",
+                desc: "月售1200+  ·  起送¥30  ·  1.5km",
+                dishes: [
+                    { id: 0, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&h=200&fit=crop", name: "拿铁咖啡", price: 28 },
+                    { id: 1, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=200&h=200&fit=crop", name: "提拉米苏", price: 32 },
+                    { id: 2, img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=200&h=200&fit=crop", name: "抹茶星冰乐", price: 32 },
+                    { id: 3, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&h=200&fit=crop", name: "可颂面包", price: 15 },
+                    { id: 4, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&h=200&fit=crop", name: "热巧克力", price: 26 }
+                ]
+            }
+        ];
+
+        // ==================== 购物车数据 ====================
+        let cart = [];
+        let currentMerchant = null;
+        let username = localStorage.getItem('username') || '美食家';
+        let userAvatar = localStorage.getItem('userAvatar') || '🍔';
+
+        // ==================== 购物车函数 ====================
+        function addToCart(merchant, dish) {
+            const existing = cart.find(item => item.merchantId === merchant.id && item.dishId === dish.id);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    merchantId: merchant.id,
+                    merchantName: merchant.name,
+                    merchantAvatar: merchant.avatar,
+                    dishId: dish.id,
+                    dishName: dish.name,
+                    dishImg: dish.img,
+                    price: dish.price,
+                    quantity: 1
+                });
+            }
+            updateAllCartUI();
+        }
+
+        function removeFromCart(merchantId, dishId) {
+            const index = cart.findIndex(item => item.merchantId === merchantId && item.dishId === dishId);
+            if (index !== -1) {
+                if (cart[index].quantity > 1) {
+                    cart[index].quantity--;
+                } else {
+                    cart.splice(index, 1);
+                }
+            }
+            updateAllCartUI();
+        }
+
+        function getItemQuantity(merchantId, dishId) {
+            const item = cart.find(item => item.merchantId === merchantId && item.dishId === dishId);
+            return item ? item.quantity : 0;
+        }
+
+        function getTotalCount() {
+            return cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        function getTotalPrice() {
+            return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        }
+
+        function updateAllCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            if (cartBadge) {
+                const count = getTotalCount();
+                cartBadge.textContent = count;
+                cartBadge.style.display = count > 0 ? 'inline-block' : 'none';
+            }
+            
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            if (cartCount) cartCount.textContent = getTotalCount();
+            if (cartTotal) cartTotal.textContent = getTotalPrice().toFixed(2);
+            
+            if (currentMerchant && document.getElementById('detailPage').classList.contains('active')) {
+                renderDetailPage(currentMerchant);
+            }
+            
+            if (document.getElementById('cartPage').classList.contains('active')) {
+                renderCartPage();
+            }
+        }
+
+        // ==================== 渲染函数 ====================
+        function renderHomePage(merchants) {
+            const container = document.getElementById('merchantsContainer');
+            container.innerHTML = merchants.map(merchant => `
+                <div class="merchant-card" onclick="goToDetail(${merchant.id})">
+                    <div class="merchant-header">
+                        <div class="merchant-img" style="background: ${merchant.avatarBg};">${merchant.avatar}</div>
+                        <div class="merchant-info">
+                            <div class="merchant-name">${merchant.name}</div>
+                            <div class="merchant-desc">${merchant.desc}</div>
+                        </div>
+                    </div>
+                    <div class="dishes-row">
+                        ${merchant.dishes.slice(0, 3).map(dish => `
+                            <div class="dish-card" onclick="event.stopPropagation(); goToDetailWithDish(${merchant.id}, ${dish.id})">
+                                <div class="dish-img" style="background-image: url('${dish.img}'); background-size: cover; background-position: center;"></div>
+                                <div class="dish-name">${dish.name}</div>
+                                <div class="dish-price">${dish.price}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDetailPage(merchant) {
+            const detailContent = document.getElementById('detailContent');
+            document.getElementById('detailTitle').textContent = merchant.name;
+            
+            detailContent.innerHTML = `
+                <div class="merchant-detail-header">
+                    <div class="merchant-detail-name">${merchant.name}</div>
+                    <div class="merchant-detail-desc">${merchant.desc}</div>
+                </div>
+                <div class="menu-list">
+                    ${merchant.dishes.map(dish => {
+                        const quantity = getItemQuantity(merchant.id, dish.id);
+                        return `
+                            <div class="menu-item">
+                                <div class="menu-item-img" style="background-image: url('${dish.img}'); background-size: cover; background-position: center;"></div>
+                                <div class="menu-item-info">
+                                    <div class="menu-item-name">${dish.name}</div>
+                                    <div class="menu-item-price">${dish.price}</div>
+                                </div>
+                                ${quantity > 0 ? `
+                                    <div class="quantity-control">
+                                        <button class="quantity-btn" onclick="updateQuantity(${merchant.id}, ${dish.id}, -1)">-</button>
+                                        <span class="quantity-num">${quantity}</span>
+                                        <button class="quantity-btn" onclick="updateQuantity(${merchant.id}, ${dish.id}, 1)">+</button>
+                                    </div>
+                                ` : `
+                                    <button class="add-btn" onclick="addToCartAndRefresh(${merchant.id}, ${dish.id})">+</button>
+                                `}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderCartPage() {
+            const container = document.getElementById('cartContent');
+            const totalSpan = document.getElementById('cartPageTotal');
+            totalSpan.textContent = getTotalPrice().toFixed(2);
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="empty-cart">🛒 购物车是空的，去点些好吃的吧～</div>`;
+                return;
+            }
+            
+            const groupedByMerchant = {};
+            cart.forEach(item => {
+                if (!groupedByMerchant[item.merchantId]) {
+                    groupedByMerchant[item.merchantId] = {
+                        merchantId: item.merchantId,
+                        merchantName: item.merchantName,
+                        merchantAvatar: item.merchantAvatar,
+                        items: []
+                    };
+                }
+                groupedByMerchant[item.merchantId].items.push(item);
+            });
+            
+            container.innerHTML = Object.values(groupedByMerchant).map(group => `
+                <div class="cart-merchant-group">
+                    <div class="cart-merchant-header">
+                        <div class="cart-merchant-icon" style="background: #f0f0f0;">${group.merchantAvatar}</div>
+                        <span>${group.merchantName}</span>
+                    </div>
+                    ${group.items.map(item => `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.dishName}</div>
+                                <div class="cart-item-price">¥${item.price}</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <button class="quantity-btn" onclick="cartUpdateQuantity(${item.merchantId}, ${item.dishId}, -1)">-</button>
+                                <span class="cart-item-quantity">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="cartUpdateQuantity(${item.merchantId}, ${item.dishId}, 1)">+</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function addToCartAndRefresh(merchantId, dishId) {
+            const merchant = merchantsData.find(m => m.id === merchantId);
+            const dish = merchant.dishes.find(d => d.id === dishId);
+            addToCart(merchant, dish);
+            renderDetailPage(currentMerchant);
+        }
+
+        function updateQuantity(merchantId, dishId, delta) {
+            if (delta > 0) {
+                const merchant = merchantsData.find(m => m.id === merchantId);
+                const dish = merchant.dishes.find(d => d.id === dishId);
+                addToCart(merchant, dish);
+            } else {
+                removeFromCart(merchantId, dishId);
+            }
+            renderDetailPage(currentMerchant);
+        }
+
+        function cartUpdateQuantity(merchantId, dishId, delta) {
+            if (delta > 0) {
+                const merchant = merchantsData.find(m => m.id === merchantId);
+                const dish = merchant.dishes.find(d => d.id === dishId);
+                addToCart(merchant, dish);
+            } else {
+                removeFromCart(merchantId, dishId);
+            }
+            renderCartPage();
+            updateAllCartUI();
+        }
+
+        // ==================== 页面跳转 ====================
+        function goToDetail(merchantId) {
+            currentMerchant = merchantsData.find(m => m.id === merchantId);
+            renderDetailPage(currentMerchant);
+            showPage('detailPage');
+            updateAllCartUI();
+        }
+
+        function goToDetailWithDish(merchantId, dishId) {
+            goToDetail(merchantId);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // ==================== 分类渲染 ====================
+        const categories = [
+            { icon: "🍕", name: "美食外卖" }, { icon: "🎬", name: "电影" }, { icon: "🏨", name: "酒店" },
+            { icon: "🍎", name: "水果买菜" }, { icon: "👕", name: "服装" }, { icon: "🔍", name: "全部" },
+            { icon: "🍹", name: "奶茶" }, { icon: "🍱", name: "便当" }, { icon: "🍜", name: "面食" },
+            { icon: "🍢", name: "烧烤" }, { icon: "🛵", name: "帮送" }
+        ];
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = categories.map(cat => `
+                <div class="category-item" onclick="alert('演示模式，分类仅作展示')">
+                    <div class="category-icon">${cat.icon}</div>
+                    <span class="category-name">${cat.name}</span>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 搜索功能 ====================
+        function performSearch() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            clearBtn.style.display = keyword ? 'block' : 'none';
+            
+            if (!keyword) {
+                renderHomePage(merchantsData);
+                return;
+            }
+            
+            const filtered = merchantsData.filter(merchant => 
+                merchant.name.toLowerCase().includes(keyword.toLowerCase()) ||
+                merchant.desc.toLowerCase().includes(keyword.toLowerCase()) ||
+                merchant.dishes.some(dish => dish.name.toLowerCase().includes(keyword.toLowerCase()))
+            );
+            renderHomePage(filtered);
+        }
+
+        let debounceTimer;
+        function onSearchInput() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(performSearch, 300);
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            performSearch();
+        }
+
+        // ==================== 用户功能 ====================
+        function editUsername() {
+            const newName = prompt('请输入用户名', username);
+            if (newName && newName.trim()) {
+                username = newName.trim();
+                localStorage.setItem('username', username);
+                document.getElementById('profileName').textContent = username;
+            }
+        }
+
+        function updateProfilePage() {
+            document.getElementById('profileName').textContent = username;
+            document.getElementById('profileAvatar').textContent = userAvatar;
+        }
+
+        // ==================== 初始化 ====================
+        renderCategories();
+        renderHomePage(merchantsData);
+        updateProfilePage();
+        
+        // 绑定事件
+        document.getElementById('searchInput').addEventListener('input', onSearchInput);
+        document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+        document.getElementById('backToHome').addEventListener('click', () => showPage('homePage'));
+        document.getElementById('backFromCart').addEventListener('click', () => showPage('homePage'));
+        document.getElementById('backFromProfile').addEventListener('click', () => showPage('homePage'));
+        document.getElementById('backFromCheckout').addEventListener('click', () => showPage('homePage'));
+        
+        document.getElementById('navHome').addEventListener('click', () => showPage('homePage'));
+        document.getElementById('navCart').addEventListener('click', () => { renderCartPage(); showPage('cartPage'); });
+        document.getElementById('navProfile').addEventListener('click', () => { updateProfilePage(); showPage('profilePage'); });
+        
+        document.getElementById('profileNavHome').addEventListener('click', () => showPage('homePage'));
+        document.getElementById('profileNavCart').addEventListener('click', () => { renderCartPage(); showPage('cartPage'); });
+        
+        document.getElementById('checkoutNavHome').addEventListener('click', () => showPage('homePage'));
+        document.getElementById('checkoutNavCart').addEventListener('click', () => { renderCartPage(); showPage('cartPage'); });
+        document.getElementById('checkoutNavProfile').addEventListener('click', () => { updateProfilePage(); showPage('profilePage'); });
+        
+        document.getElementById('goToCartFromBar').addEventListener('click', () => { renderCartPage(); showPage('cartPage'); });
+        document.getElementById('goToCheckout').addEventListener('click', () => { showPage('checkoutPage'); });
+        document.getElementById('checkoutBackHome').addEventListener('click', () => { showPage('homePage'); });
+        
+        updateAllCartUI();
+    </script>
+</body>
+</html>
